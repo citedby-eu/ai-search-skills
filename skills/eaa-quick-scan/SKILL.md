@@ -31,9 +31,9 @@ Give it the page types that matter for a shop: home, a category or listing, a pr
 | Heading levels jump | 1.3.1 | Do not skip levels |
 | Duplicate ids | n/a | Unique ids so labels point at one field |
 
-## Honest limits
+## Where it stops
 
-This is a quick scan of the pages you gave it, not a conformance audit and not legal advice. It cannot see colour contrast, keyboard order and focus, touch-target size, video captions, error messages or screen-reader flow. A page with no findings here can still fail an audit. Say that in the report.
+A static read sees the HTML items above. A hands-on audit adds colour contrast, keyboard order and focus, touch-target size, video captions, error messages and screen-reader flow. Name those in the report as the next step, so a page with no findings here is not read as "accessible".
 
 ## Report
 
