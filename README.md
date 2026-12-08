@@ -1,6 +1,6 @@
 # AI-search visibility skills for Claude Code, Cursor and Codex
 
-Seven open-source skills that answer one question: **can AI assistants find your site, read it, and say the right thing about it?** Each skill is a `SKILL.md` plus a small script that runs on the Python standard library (3.8+). No account, no dependency install, no MCP server. Tests run offline.
+Eight open-source skills that answer one question: **can AI assistants find your site, read it, and say the right thing about it?** Each skill is a `SKILL.md` plus a small script that runs on the Python standard library (3.8+). No account, no dependency install, no MCP server. Tests run offline.
 
 ![Terminal demo: crawler access on a real site, llms.txt validation, citation gap from a real probe run](assets/demo.gif)
 
@@ -28,6 +28,7 @@ No agent? The crawler-access check also runs in a browser, with the date of the 
 | [`citation-probe`](skills/citation-probe/SKILL.md) | Ask assistants your buyer questions N times with web search on, log who is named and which URLs are cited (JSONL), report "named in X of N" | `probe.py` |
 | [`citation-gap`](skills/citation-gap/SKILL.md) | From the probe logs: which domains and page types get cited where you do not | `gap.py` |
 | [`brand-answer-audit`](skills/brand-answer-audit/SKILL.md) | What AI answers say about *you* (price, plans, what you do) against facts you wrote down; rows to check by hand | `brand_audit.py` |
+| [`eaa-quick-scan`](skills/eaa-quick-scan/SKILL.md) | A quick accessibility scan (WCAG 2.1 AA items visible in raw HTML) for the European Accessibility Act: lang, alt, form labels, button and link names, zoom, landmarks, skip link, headings. No score; lists what it cannot check | `eaa_scan.py` |
 | [`ai-visibility-audit`](skills/ai-visibility-audit/SKILL.md) | Runs the six in the right order and writes one report | none |
 
 ## How this relates to Illyism/seo-skills
@@ -58,7 +59,7 @@ It has things we do not: 23 more skills, a web catalog, MCP servers wired in, re
 python3 -m unittest discover -s tests
 ```
 
-28 offline tests: robots.txt matching, llms.txt rules, JSON-LD parsing, provider response parsing, gap and brand-audit logic.
+36 offline tests: robots.txt matching, llms.txt rules, JSON-LD parsing, provider response parsing, gap and brand-audit logic, EAA quick scan.
 
 ## Why we wrote it
 
