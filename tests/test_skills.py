@@ -21,6 +21,7 @@ sc = load("schema-check", "schema_check")
 pr = load("citation-probe", "probe")
 gp = load("citation-gap", "gap")
 ba = load("brand-answer-audit", "brand_audit")
+ea = load("eaa-quick-scan", "eaa_scan")
 
 
 class Robots(unittest.TestCase):
@@ -233,3 +234,39 @@ class Brand(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class EaaScan(unittest.TestCase):
+    def scan(self, html):
+        p = ea.Page()
+        p.feed(html)
+        return ea.scan(p)
+
+    def msgs(self, rows, *levels):
+        return " | ".join(m for l, m, _ in rows if l in levels)
+
+    def test_bad_page_flags_each_defect(self):
+        rows = self.scan(
+            '<html><head><meta name="viewport" content="width=device-width, user-scalable=no"></head><body>'
+            '<img src=a.png><input type=text placeholder=Email><button></button><a href="/x"></a>'
+            '<h1>A</h1><h4>B</h4><div id=d></div><div id=d></div></body></html>')
+        m = self.msgs(rows, "fail", "warn")
+        for needle in ("no lang", "no alt", "no label", "no accessible name", "link(s) with no text",
+                       "pinch-zoom", "<main>", "skip-to-content", "Heading levels skip", "duplicate id"):
+            self.assertIn(needle, m, needle)
+
+    def test_good_page_has_no_fail_or_warn(self):
+        rows = self.scan(
+            '<html lang="en"><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body>'
+            '<a href="#main">Skip to content</a><a href="/"><img src=l.png alt="Acme"></a><main id="main"><h1>A</h1><h2>B</h2>'
+            '<img src=a.png alt="x"><label for=e>Email</label><input id=e><label>Name <input></label>'
+            '<button>Send</button><a href="/c" aria-label="Cart"></a></main></body></html>')
+        self.assertEqual(self.msgs(rows, "fail", "warn"), "")
+
+    def test_img_alt_inside_link_names_it(self):
+        rows = self.scan('<html lang=en><body><main><a href="/"><img src=l.png alt="Acme"></a></main></body></html>')
+        self.assertNotIn("link(s) with no text", self.msgs(rows, "warn"))
+
+    def test_decorative_empty_alt_is_fine(self):
+        rows = self.scan('<html lang=en><body><main><img src=a.png alt=""></main></body></html>')
+        self.assertNotIn("no alt", self.msgs(rows, "fail"))
+
