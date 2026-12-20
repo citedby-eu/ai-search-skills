@@ -67,4 +67,6 @@ python3 -m unittest discover -s tests
 
 Issues and pull requests welcome. Open one if a check is wrong on your site: we count a check that is false on more than 1 page in 10 as not measured.
 
+Partner programme: 30% of what each client you send pays, excl. VAT, 12 months on plans: [citedby.eu/partners](https://citedby.eu/partners?utm_source=github&utm_medium=directory&utm_campaign=partners_202612&utm_content=res17187_04)
+
 MIT licence. Maintained by the CitedBy team (hello@citedby.eu). Crawler roles follow each vendor's public bot documentation (OpenAI, Anthropic, Perplexity); check them, they change.
